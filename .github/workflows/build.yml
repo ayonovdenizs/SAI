@@ -48,7 +48,21 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build debug APK
-        run: ./gradlew assembleFdroidDebug --stacktrace
+        run: |
+          set -o pipefail
+          ./gradlew assembleFdroidDebug --stacktrace --console=plain 2>&1 | tee build.log
+
+      # Failures are surfaced as check annotations so they can be inspected from the API
+      - name: Report build errors
+        if: failure()
+        run: |
+          echo "=== tail of build.log ==="
+          tail -n 80 build.log || true
+          grep -nE "(^e: |error:|FAILURE:|What went wrong|Caused by:|Could not resolve|Execution failed)" build.log \
+            | head -n 15 \
+            | while IFS= read -r line; do
+                echo "::error::${line//$'\n'/ }"
+              done
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
