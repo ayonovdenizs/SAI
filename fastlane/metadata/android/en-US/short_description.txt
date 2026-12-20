@@ -1,1 +1,1 @@
-SAI lets you install and export split APKs
+SAI Next lets you install and export split APKs

@@ -2,6 +2,7 @@
 <resources>
 
     <style name="AppTheme.Light" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
         <item name="colorPrimary">@color/colorPureWhite</item>
         <item name="colorPrimaryDark">@color/colorPureWhite</item>
         <item name="colorPrimaryLight">@color/colorPrimaryLightSai</item>
@@ -23,6 +24,7 @@
     </style>
 
     <style name="AppTheme.Dark" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
         <item name="colorPrimary">@color/colorGreaterGrey</item>
         <item name="colorPrimaryDark">@color/colorGreatGrey</item>
         <item name="colorPrimaryLight">@color/colorPrimaryLightRuby</item>

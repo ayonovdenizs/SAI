@@ -4,4 +4,12 @@
     <item
         android:title="@string/backup_open_app_in_system_settings"
         android:id="@+id/menu_backup_open_app_in_system_settings" />
+
+    <item
+        android:title="@string/backup_copy_package_name"
+        android:id="@+id/menu_backup_copy_package_name" />
+
+    <item
+        android:title="@string/backup_uninstall_app"
+        android:id="@+id/menu_backup_uninstall_app" />
 </menu>

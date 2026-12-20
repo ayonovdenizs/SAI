@@ -1,6 +1,9 @@
 <resources>
 
     <style name="AppTheme.Light" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <!-- The UI was designed without edge-to-edge in mind, opt out of the enforced edge-to-edge
+             of Android 15 so that system bars don't overlap with the toolbar and bottom navigation -->
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
         <item name="colorPrimary">@color/colorPureWhite</item>
         <item name="colorPrimaryDark">@color/colorPureWhite</item>
         <item name="colorPrimaryLight">@color/colorPrimaryLightSai</item>
@@ -20,6 +23,9 @@
     </style>
 
     <style name="AppTheme.Dark" parent="Theme.MaterialComponents.NoActionBar">
+        <!-- The UI was designed without edge-to-edge in mind, opt out of the enforced edge-to-edge
+             of Android 15 so that system bars don't overlap with the toolbar and bottom navigation -->
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
         <item name="colorPrimary">@color/colorGreaterGrey</item>
         <item name="colorPrimaryDark">@color/colorGreaterGrey</item>
         <item name="colorPrimaryLight">@color/colorPrimaryLightRuby</item>

@@ -91,6 +91,12 @@
 
         <Preference
             android:icon="@drawable/ic_pref_home"
+            android:key="storage_access"
+            android:title="@string/settings_main_storage_access"
+            android:summary="@string/settings_main_storage_access_denied" />
+
+        <Preference
+            android:icon="@drawable/ic_pref_home"
             android:key="home_directory"
             android:title="@string/settings_main_home_directory"
             android:summary="@string/settings_main_home_directory_summary" />

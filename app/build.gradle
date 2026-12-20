@@ -1,13 +1,19 @@
 apply plugin: 'com.android.application'
 
 android {
-    compileSdkVersion 29
+    namespace 'com.ayonovdenizs.sainext'
+    compileSdk 35
+
     defaultConfig {
-        applicationId "com.aefyr.sai"
-        minSdkVersion 21
-        targetSdkVersion 29
-        versionCode 60
-        versionName "4.5"
+        applicationId "com.ayonovdenizs.sainext"
+        minSdk 21
+        targetSdk 35
+        versionCode 61
+        versionName "4.6"
+    }
+
+    buildFeatures {
+        buildConfig true
     }
 
     buildTypes {
@@ -28,7 +34,7 @@ android {
 
         fdroid {
             dimension "version"
-            applicationId "com.aefyr.sai.fdroid"
+            applicationId "com.ayonovdenizs.sainext.fdroid"
             buildConfigField "int", "DEFAULT_THEME", "6"
             buildConfigField "int", "DEFAULT_DARK_THEME", "11"
             buildConfigField "boolean", "HIDE_DONATE_BUTTON", "false"
@@ -36,31 +42,40 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility = '1.8'
-        targetCompatibility = '1.8'
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        // The project has a lot of pre-existing lint warnings, don't fail builds because of them
+        abortOnError false
+        checkReleaseBuilds false
     }
 }
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar', '*.aar'])
 
-    implementation 'androidx.appcompat:appcompat:1.2.0'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.cardview:cardview:1.0.0'
+    implementation 'androidx.core:core:1.13.1'
     implementation 'androidx.documentfile:documentfile:1.0.1'
-    implementation 'androidx.lifecycle:lifecycle-extensions:2.2.0'
-    implementation 'androidx.lifecycle:lifecycle-common-java8:2.2.0'
-    implementation 'androidx.preference:preference:1.1.1'
-    implementation 'androidx.recyclerview:recyclerview:1.1.0'
-    implementation 'com.google.android.material:material:1.3.0-rc01'
+    implementation 'androidx.lifecycle:lifecycle-livedata:2.8.7'
+    implementation 'androidx.lifecycle:lifecycle-runtime:2.8.7'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel:2.8.7'
+    implementation 'androidx.preference:preference:1.2.1'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'com.google.android.material:material:1.12.0'
 
-    implementation 'com.github.bumptech.glide:glide:4.11.0'
-    implementation 'com.google.android:flexbox:2.0.1'
-    implementation 'com.tomergoldst.android:tooltips:1.0.11'
-    implementation 'com.google.code.gson:gson:2.8.6'
+    implementation 'com.github.bumptech.glide:glide:4.16.0'
+    implementation 'com.google.android.flexbox:flexbox:3.0.0'
+    implementation 'com.tomergoldst.android:tooltips:1.1.1'
+    implementation 'com.google.code.gson:gson:2.11.0'
     implementation 'com.facebook.shimmer:shimmer:0.5.0'
     implementation 'com.github.aefyr.flexfilter:flexfilter:0.9-alpha'
     implementation 'com.github.aefyr:pseudoapksigner:1.6'
 
-    def room_version = "2.2.6"
+    def room_version = "2.6.1"
     implementation "androidx.room:room-runtime:$room_version"
     annotationProcessor "androidx.room:room-compiler:$room_version"
 
@@ -70,17 +85,23 @@ dependencies {
     normalImplementation 'com.android.billingclient:billing:3.0.2'
 
     //Shizuku/Sui
-    def shizuku_version = '11.0.1'
-    implementation "rikka.shizuku:api:$shizuku_version"
-    implementation "rikka.shizuku:provider:$shizuku_version"
+    def shizuku_version = '12.2.0'
+    implementation "dev.rikka.shizuku:api:$shizuku_version"
+    implementation "dev.rikka.shizuku:provider:$shizuku_version"
 
-    debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.3'
+    debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.14'
 }
 
-if (getGradle().getStartParameter().getTaskRequests().toString().contains("Normal")){
+// Google Play builds need google-services.json, F-Droid builds must not have Google stuff in them at all.
+// Instead of failing the whole build when the config is missing, just skip the plugins and print a warning.
+def taskRequests = gradle.startParameter.taskRequests.toString()
+def isGooglePlayBuild = taskRequests.toLowerCase().contains("normal")
+def hasGoogleServicesConfig = file("google-services.json").exists()
+
+if (isGooglePlayBuild && hasGoogleServicesConfig) {
     println "Google Play build detected, applying Google Services and Crashlytics plugins"
     apply plugin: 'com.google.gms.google-services'
     apply plugin: 'com.google.firebase.crashlytics'
+} else if (isGooglePlayBuild) {
+    println "WARNING: Google Play build requested, but app/google-services.json is missing. Google Services and Crashlytics plugins are NOT applied."
 }
-
-

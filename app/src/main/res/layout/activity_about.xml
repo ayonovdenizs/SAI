@@ -49,11 +49,23 @@
                     android:text="@string/about_author"
                     android:textAppearance="@style/TextAppearance.AppCompat.Subhead" />
 
+                <TextView
+                    android:id="@+id/tv_about_fork"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/tv_about_author"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="2dp"
+                    android:gravity="center"
+                    android:text="@string/about_fork"
+                    android:textAppearance="@style/TextAppearance.AppCompat.Caption"
+                    android:textColor="?android:textColorSecondary" />
+
                 <LinearLayout
                     android:id="@+id/container_about_buttons"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_below="@+id/tv_about_author"
+                    android:layout_below="@+id/tv_about_fork"
                     android:layout_centerHorizontal="true"
                     android:layout_marginTop="8dp"
                     android:orientation="horizontal">
