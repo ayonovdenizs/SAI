@@ -18,6 +18,7 @@
 - Stale bot moved from `actions/stale@v1` to `actions/stale@v9`
 - `PseudoApkSigner` (Apache-2.0) is vendored into the sources, its JitPack artifact no longer resolves
 - The transitive jcenter-only `com.google.android:flexbox:1.1.1` of FlexFilter is excluded in favor of `com.google.android.flexbox:flexbox:3.0.0`
+- `android.nonFinalResIds=false` keeps resource ids final, the app still has `switch` statements over `R.id`
 
 
 ## 4.6 (61)
