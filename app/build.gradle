@@ -72,8 +72,13 @@ dependencies {
     implementation 'com.tomergoldst.android:tooltips:1.1.1'
     implementation 'com.google.code.gson:gson:2.11.0'
     implementation 'com.facebook.shimmer:shimmer:0.5.0'
-    implementation 'com.github.aefyr.flexfilter:flexfilter:0.9-alpha'
-    implementation 'com.github.aefyr:pseudoapksigner:1.6'
+    // flexfilter still depends on the jcenter-only com.google.android:flexbox:1.1.1,
+    // the same classes come from com.google.android.flexbox:flexbox:3.0.0 above
+    implementation('com.github.aefyr.flexfilter:flexfilter:0.9-alpha') {
+        exclude group: 'com.google.android', module: 'flexbox'
+    }
+    // PseudoApkSigner is not resolvable anymore (the repository has no tags for JitPack),
+    // its Apache-2.0 sources are vendored in app/src/main/java/com/aefyr/pseudoapksigner
 
     def room_version = "2.6.1"
     implementation "androidx.room:room-runtime:$room_version"
