@@ -52,17 +52,14 @@ jobs:
           set -o pipefail
           ./gradlew assembleFdroidDebug --stacktrace --console=plain 2>&1 | tee build.log
 
-      # Failures are surfaced as check annotations so they can be inspected from the API
+      # Failures are surfaced as a check annotation so they can be inspected from the API
       - name: Report build errors
         if: failure()
         run: |
-          echo "=== tail of build.log ==="
-          tail -n 80 build.log || true
-          grep -nE "(^e: |error:|FAILURE:|What went wrong|Caused by:|Could not resolve|Execution failed)" build.log \
-            | head -n 15 \
-            | while IFS= read -r line; do
-                echo "::error::${line//$'\n'/ }"
-              done
+          tail -n 60 build.log || true
+          block=$(awk '/\* What went wrong:/{f=1} f{print; c++} c>40{exit}' build.log 2>/dev/null | head -c 4000)
+          esc=$(printf '%s' "$block" | sed -e 's/%/%25/g' -e 's/\r/%0D/g' | awk 'BEGIN{ORS="%0A"} {print}')
+          echo "::error title=Gradle failure::$esc"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
