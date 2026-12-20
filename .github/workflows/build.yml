@@ -13,10 +13,18 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  fdroid-debug:
-    name: F-Droid debug APK
+  debug-apk:
+    name: ${{ matrix.flavor }} debug APK
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - flavor: fdroid
+            task: assembleFdroidDebug
+          - flavor: normal
+            task: assembleNormalDebug
 
     steps:
       - name: Checkout
@@ -50,7 +58,7 @@ jobs:
       - name: Build debug APK
         run: |
           set -o pipefail
-          ./gradlew assembleFdroidDebug --stacktrace --console=plain 2>&1 | tee build.log
+          ./gradlew ${{ matrix.task }} --stacktrace --console=plain 2>&1 | tee build.log
 
       # Failures are surfaced as a check annotation so they can be inspected from the API
       - name: Report build errors
@@ -64,7 +72,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: sai-next-fdroid-debug
-          path: app/build/outputs/apk/fdroid/debug/*.apk
+          name: sai-next-${{ matrix.flavor }}-debug
+          path: app/build/outputs/apk/${{ matrix.flavor }}/debug/*.apk
           if-no-files-found: error
           retention-days: 30

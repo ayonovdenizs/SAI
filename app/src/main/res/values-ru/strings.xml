@@ -345,4 +345,28 @@
     <string name="about_translate">Помочь перевести SAI Next</string>
     <string name="about_privacy">Политика конфиденциальности</string>
     <string name="about_eula">Лицензионное соглашение</string>
+
+    <string name="about_version_fmt">Версия %1$s (%2$d)</string>
+    <string name="about_fork_title">Личный форк</string>
+    <string name="about_section_links">Ссылки</string>
+    <string name="about_section_info">О сборке</string>
+    <string name="about_link_source_title">Исходный код</string>
+    <string name="about_link_issues_title">Проблемы и пожелания</string>
+    <string name="about_link_issues_summary">Сообщить об ошибке или предложить улучшение</string>
+    <string name="about_link_upstream_title">Оригинальный SAI</string>
+    <string name="about_link_upstream_summary">Проект, с которого сделан этот форк</string>
+    <string name="about_link_translate_title">Переводы</string>
+    <string name="about_link_donate_summary">Поддержать оригинального разработчика</string>
+    <string name="about_info_version">Версия</string>
+    <string name="about_info_version_fmt">%1$s (%2$d)</string>
+    <string name="about_info_package">Пакет</string>
+    <string name="about_info_build">Сборка</string>
+    <string name="about_info_build_fmt">%1$s · %2$s</string>
+    <string name="about_info_min_sdk">Минимальный Android</string>
+    <string name="about_info_min_sdk_fmt">API %1$d+</string>
+    <string name="about_info_system">Это устройство</string>
+    <string name="about_info_system_fmt">Android %1$s · %2$s</string>
+    <string name="about_info_copy_hint">Нажмите и удерживайте карточку, чтобы скопировать данные о сборке</string>
+    <string name="about_info_copied">Данные о сборке скопированы</string>
+    <string name="about_no_browser">Нет приложения, которое может открыть эту ссылку</string>
 </resources>

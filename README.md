@@ -27,8 +27,8 @@ The F-Droid flavor has no Google dependencies and builds without any additional 
 ./gradlew assembleFdroidRelease
 ```
 
-Every push and pull request is built by GitHub Actions: the F-Droid debug APK is uploaded as the
-`sai-next-fdroid-debug` artifact (see the Actions tab).
+Every push and pull request is built by GitHub Actions: the debug APK of both flavors is uploaded as
+the `sai-next-fdroid-debug` and `sai-next-normal-debug` artifacts (see the Actions tab).
 
 The Google Play (`normal`) flavor additionally uses Firebase, so it needs `app/google-services.json`.
 If that file is missing the Google Services and Crashlytics plugins are skipped (you'll get a warning

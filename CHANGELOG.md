@@ -12,8 +12,13 @@
 - CONTRIBUTING: issue links and the fork instructions now point to this repository
 - README, fastlane metadata and the CI artifact name updated accordingly
 
+### About screen
+- Redesigned from scratch: toolbar with a title, a header card with the app icon, name and version, a fork note, link rows (source code, issues, original SAI, translations, donate) and a build info card
+- Build info card shows the package name, version, flavor/build type, minimum Android and the current device; pressing and holding it copies all of that to the clipboard for bug reports
+- The "tap the logo three times" easter egg for the secret settings is still there
+
 ### CI
-- GitHub Actions builds the F-Droid debug APK on push/pull request/manual run and uploads it as an artifact
+- GitHub Actions builds the debug APK of both flavors (`fdroid` and `normal`) on push/pull request/manual run and uploads them as artifacts
 - `gradlew` is now marked as executable so `./gradlew` works on clean checkouts (including CI)
 - Stale bot moved from `actions/stale@v1` to `actions/stale@v9`
 - `PseudoApkSigner` (Apache-2.0) is vendored into the sources, its JitPack artifact no longer resolves
